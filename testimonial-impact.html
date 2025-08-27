@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedspace - Testimonial Impact Calculator - Saas Marketing Specialist Presentation With Chirag</title>
+    <style>
+        :root {
+            --primary: #4361ee; /* Feedspace brand color */
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --border: #dee2e6;
+            --warning: #ff9e00;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .calculator-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 90%;
+            max-width: 650px;
+        }
+        h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        .subheading {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        .intro-text {
+            background-color: #eef8ff;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--success);
+        }
+        .intro-text p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 1rem;
+        }
+        button:hover {
+            background-color: #3a56d4;
+            transform: translateY(-2px);
+        }
+        #result {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background-color: #eef8ff;
+            border-radius: 12px;
+            border-left: 5px solid var(--success);
+            display: none;
+        }
+        .result-heading {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .metric-box {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .metric-title {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .highlight {
+            color: var(--success);
+            font-weight: 700;
+        }
+        .warning {
+            color: var(--warning);
+            font-weight: 700;
+        }
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #999;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .range-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .range-option {
+            padding: 10px 15px;
+            background: #f1f3f5;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .range-option:hover {
+            background: #e9ecef;
+        }
+        .range-option.selected {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h2>Feedspace - Testimonial Impact Calculator</h2>
+        <p class="subheading">Saas Marketing Specialist Presentation With Chirag</p>
+        <p class="subheading">Discover how social proof can transform your conversion rates and revenue.</p>
+        
+        <div class="intro-text">
+            <p>🧠 <strong>Psychological research shows</strong> that people buy from brands they trust. Testimonials and reviews build that trust faster than any other marketing tool. Businesses using testimonials effectively see <strong>up to 62% higher conversion rates</strong> compared to competitors without social proof.</p>
+            <p>Let's calculate how much growth you're missing and how testimonials can transform your brand journey.</p>
+        </div>
+
+        <form id="impact-calculator">
+            <div class="form-group">
+                <label for="industry">1. What is your industry?</label>
+                <select id="industry" name="industry">
+                    <option value="1.5">E-commerce & Retail</option>
+                    <option value="1.3">SaaS & Technology</option>
+                    <option value="1.4">Agency & Consulting</option>
+                    <option value="1.2">Local Business & Services</option>
+                    <option value="1.25">Other</option>
+                </select>
+                <small>The "Conversion Lift" multiplier is based on industry averages for testimonial effectiveness.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="monthlyVisitors">2. What is your website's monthly traffic?</label>
+                <input type="number" id="monthlyVisitors" name="monthlyVisitors" placeholder="e.g., 10000" value="10000">
+            </div>
+
+            <div class="form-group">
+                <label for="conversionRate">3. What is your current conversion rate?</label>
+                <input type="number" id="conversionRate" name="conversionRate" placeholder="e.g., 2.5" step="0.1" value="2.5">
+                <small>This is the percentage of visitors who become customers.</small>
+            </div>
+            
+            <div class="form-group">
+                <label>4. Current customer range per month?</label>
+                <div class="range-options">
+                    <div class="range-option" data-value="50">1-100</div>
+                    <div class="range-option" data-value="300">100-500</div>
+                    <div class="range-option" data-value="750">500-1K</div>
+                    <div class="range-option selected" data-value="5000">1K-10K</div>
+                    <div class="range-option" data-value="30000">10K-50K</div>
+                    <div class="range-option" data-value="75000">50K+</div>
+                </div>
+                <input type="hidden" id="currentCustomers" value="5000">
+            </div>
+            
+            <div class="form-group">
+                <label>5. What target customers are you eyeing per month?</label>
+                <div class="range-options">
+                    <div class="range-option" data-target="100">100-500</div>
+                    <div class="range-option" data-target="750">500-1K</div>
+                    <div class="range-option" data-target="5000">1K-10K</div>
+                    <div class="range-option selected" data-target="30000">10K-50K</div>
+                    <div class="range-option" data-target="75000">50K-100K</div>
+                    <div class="range-option" data-target="150000">100K+</div>
+                </div>
+                <input type="hidden" id="targetCustomers" value="30000">
+            </div>
+
+            <div class="form-group">
+                <label for="averageValue">6. What is the average value of a customer?</label>
+                <input type="number" id="averageValue" name="averageValue" placeholder="e.g., 5000" value="5000">
+                <small>This could be Average Order Value (AOV) or Lifetime Value (LTV).</small>
+            </div>
+
+            <button type="button" onclick="calculateImpact()">Calculate My Potential</button>
+        </form>
+
+        <div id="result">
+            <h3 class="result-heading">Your Testimonial Growth Potential</h3>
+            
+            <div class="metric-box">
+                <div class="metric-title">TESTIMONIALS NEEDED FOR YOUR GOAL</div>
+                <div class="metric-value"><span id="testimonials-needed">15-25</span> quality testimonials</div>
+                <small>Based on your industry and target growth</small>
+            </div>
+
+            <div class="metric-box">
+                <div class="metric-title">CUSTOMERS YOU'RE MISSING MONTHLY</div>
+                <div class="metric-value"><span id="customers-missing">0</span> potential customers</div>
+                <small>That's how many more people would trust you enough to convert</small>
+            </div>
+
+            <div class="metric-box">
+                <div class="metric-title">POTENTIAL REVENUE GAIN PER YEAR</div>
+                <div class="metric-value">₹<span id="revenue-gain">0</span></div>
+                <small>The revenue you're missing out on by not leveraging social proof</small>
+            </div>
+
+            <p><strong>You are leaving an estimated <span class="warning" id="annual-missed">₹0</span> on the table every year.</strong></p>
+            <p>The investment for a tool like Feedspace to capture this value is a fraction of the cost.</p>
+
+            <!-- The powerful CTA for Feedspace -->
+            <button type="button" onclick="window.location.href='https://www.feedspace.io/';" style="background-color: var(--success);">
+                Capture Your ₹<span id="save-amount">0</span> - Start With Feedspace
+            </button>
+
+            <p class="disclaimer">Calculation based on industry-standard conversion lift data from sources like Baymard Institute and VWO.</p>
+        </div>
+    </div>
+
+    <script>
+        // Set up range option selection
+        document.querySelectorAll('.range-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from siblings
+                const siblings = this.parentElement.children;
+                for (let i = 0; i < siblings.length; i++) {
+                    siblings[i].classList.remove('selected');
+                }
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Update the corresponding hidden input value
+                if (this.hasAttribute('data-value')) {
+                    document.getElementById('currentCustomers').value = this.getAttribute('data-value');
+                } else if (this.hasAttribute('data-target')) {
+                    document.getElementById('targetCustomers').value = this.getAttribute('data-target');
+                }
+            });
+        });
+
+        function calculateImpact() {
+            // 1. Get values from the form
+            const conversionLift = parseFloat(document.getElementById('industry').value);
+            const monthlyVisitors = parseInt(document.getElementById('monthlyVisitors').value);
+            const currentConversionRate = parseFloat(document.getElementById('conversionRate').value);
+            const currentCustomers = parseInt(document.getElementById('currentCustomers').value);
+            const targetCustomers = parseInt(document.getElementById('targetCustomers').value);
+            const averageValue = parseInt(document.getElementById('averageValue').value);
+
+            // 2. Perform the core calculations
+            const newConversionRate = (currentConversionRate * conversionLift).toFixed(2);
+            const conversionLiftDisplay = (newConversionRate - currentConversionRate).toFixed(2);
+
+            const currentMonthlyCustomers = (monthlyVisitors * (currentConversionRate / 100));
+            const potentialCustomers = (monthlyVisitors * (newConversionRate / 100));
+            const newCustomers = Math.round(potentialCustomers - currentMonthlyCustomers);
+
+            const monthlyRevenueGain = newCustomers * averageValue;
+            const annualRevenueGain = monthlyRevenueGain * 12;
+            
+            // Calculate testimonials needed based on target growth
+            const growthFactor = targetCustomers / currentCustomers;
+            let testimonialsNeeded;
+            if (growthFactor < 2) {
+                testimonialsNeeded = "5-15";
+            } else if (growthFactor < 5) {
+                testimonialsNeeded = "15-25";
+            } else if (growthFactor < 10) {
+                testimonialsNeeded = "25-40";
+            } else {
+                testimonialsNeeded = "40+";
+            }
+            
+            // Calculate customers missing (difference between potential and current)
+            const customersMissing = Math.round(potentialCustomers - currentMonthlyCustomers);
+
+            // 3. Update the DOM with the impressive results
+            document.getElementById('testimonials-needed').textContent = testimonialsNeeded;
+            document.getElementById('customers-missing').textContent = customersMissing.toLocaleString();
+            document.getElementById('revenue-gain').textContent = annualRevenueGain.toLocaleString();
+            document.getElementById('annual-missed').textContent = `₹${annualRevenueGain.toLocaleString()}`;
+            document.getElementById('save-amount').textContent = annualRevenueGain.toLocaleString();
+
+            // 4. Show the result section
+            document.getElementById('result').style.display = 'block';
+
+            // 5. Scroll the result into view for the "Aha!" moment
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
